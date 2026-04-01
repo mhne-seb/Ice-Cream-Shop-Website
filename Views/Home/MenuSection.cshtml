@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<section id="menu">
+    <h2>Our Menu</h2>
+    
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search flavors..." onkeyup="filterMenu()">
+        <button class="filter-btn active" onclick="filterCategory('All')">All</button>
+        <button class="filter-btn" onclick="filterCategory('Cup')">Cup</button>
+        <button class="filter-btn" onclick="filterCategory('Cone')">Cone</button>
+        <button class="filter-btn" onclick="filterCategory('Best Seller')">Best Seller</button>
+        <button class="glass-btn" style="background-color: var(--theme-purple);" onclick="openModal('customizeModal')">✨ Customize</button>
+    </div>
+
+    <div class="menu-grid" id="menuContainer">
+        </div>
+</section>

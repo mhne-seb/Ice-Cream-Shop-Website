@@ -1,0 +1,59 @@
+<div id="customizeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('customizeModal')">&times;</span>
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">Customize Your Scoop</h2>
+        
+        <div id="livePreview" style="height: 150px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; background: rgba(0,0,0,0.05); font-size: 3rem; border-radius: 15px;">
+            🍦
+        </div>
+
+        <label>Flavor:</label>
+        <select id="custFlavor" onchange="updatePreview()">
+            <option value="Vanilla">Vanilla (Cream)</option>
+            <option value="Chocolate">Chocolate (Brown)</option>
+            <option value="Strawberry">Strawberry (Pink)</option>
+        </select>
+
+        <label>Container:</label>
+        <select id="custContainer" onchange="updatePreview()">
+            <option value="Cone">Cone</option>
+            <option value="Cup">Cup</option>
+        </select>
+
+        <label>Topping:</label>
+        <select id="custTopping">
+            <option value="Sprinkles">Rainbow Sprinkles</option>
+            <option value="Syrup">Chocolate Syrup</option>
+            <option value="Nuts">Crushed Nuts</option>
+        </select>
+
+        <button class="glass-btn" style="width: 100%; margin-top: 15px;" onclick="addCustomToCart()">Add to Cart ($6.00)</button>
+    </div>
+</div>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+        <h2 style="font-size: 2rem;">Your Cart</h2>
+        <div id="cartItems" style="max-height: 250px; overflow-y: auto;">
+            </div>
+        <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 15px 0;">
+        <h3 style="text-align: right; color: var(--theme-pink); font-family: 'Poppins', sans-serif;">Total: $<span id="cartTotal">0.00</span></h3>
+        <div style="display: flex; gap: 10px;">
+            <button class="glass-btn" style="flex: 1; background: #fce8ef; color: var(--theme-pink);" onclick="clearCart()">Clear Cart</button>
+            <button class="glass-btn" style="flex: 2;" onclick="processCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+</div>
+
+<div id="receiptModal" class="modal">
+    <div class="modal-content">
+        <h2 style="font-size: 2rem;">Order Confirmed! 🎉</h2>
+        <p><strong>Order #:</strong> <span id="receiptOrderNo"></span></p>
+        <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+        <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1);">
+        <div id="receiptItems"></div>
+        <h3 style="text-align: right; color: var(--theme-pink); font-family: 'Poppins', sans-serif;">Paid: $<span id="receiptTotal"></span></h3>
+        <button class="glass-btn" style="width: 100%; margin-top: 15px;" onclick="closeModal('receiptModal')">Close</button>
+    </div>
+</div>

@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --theme-pink: #de6b8e;
+    --theme-purple: #bca0dc;
+    --bg-light: #fdfafb;
+    --card-bg: #ffffff;
+}
+
+body {
+    background: var(--bg-light);
+    font-family: 'Poppins', sans-serif;
+    color: #2d2d2d;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- BUTTONS --- */
+.glass-btn {
+    background: var(--theme-pink);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    text-decoration: none; 
+    display: inline-block; 
+}
+
+.glass-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(222, 107, 142, 0.4);
+}
+
+.glass-btn:active { 
+    transform: translateY(0); 
+}
+
+.filter-btn {
+    background: white; 
+    color: #888; 
+    border: none; 
+    padding: 10px 25px;
+    border-radius: 30px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: all 0.2s; 
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn:hover, .filter-btn.active { 
+    background: #f7eef1; 
+    color: var(--theme-pink); 
+}
+
+/* --- TYPOGRAPHY --- */
+h1, h2 { 
+    font-family: 'Dancing Script', cursive; 
+    color: var(--theme-pink); 
+    font-size: 3.5rem; 
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* --- FLOATING NAVBAR --- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    box-sizing: border-box;
+}
+
+main { 
+    padding-top: 100px; 
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: #333; 
+    margin: 0 15px; 
+    font-weight: 500; 
+    transition: color 0.3s; 
+}
+
+.nav-links a:hover { 
+    color: var(--theme-pink); 
+}
+
+.cart-icon { 
+    position: relative; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+}
+
+#cart-badge { 
+    position: absolute; 
+    top: -8px; 
+    right: -12px; 
+    background: var(--theme-pink); 
+    color: white; 
+    border-radius: 50%; 
+    padding: 2px 6px; 
+    font-size: 0.75rem; 
+}
+
+/* --- LAYOUT SECTIONS --- */
+section { 
+    padding: 80px 20px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    text-align: center; 
+}
+
+.filters { 
+    margin-bottom: 40px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+}
+
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+
+/* --- CARDS --- */
+.ice-cream-card {
+    background: white; 
+    padding: 0; 
+    text-align: left; 
+    overflow: hidden;
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ice-cream-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+}
+
+.ice-cream-card img { 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+}
+
+.ice-cream-card h3 { 
+    margin: 20px 20px 5px 20px; 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    font-family: 'Poppins', sans-serif; /* Reset from cursive */
+    color: #2d2d2d;
+}
+
+.ice-cream-card p { 
+    margin: 0 20px 20px 20px; 
+    color: #888; 
+    font-size: 0.85rem; 
+}
+
+.ice-cream-card > div { 
+    padding: 0 20px 20px 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.ice-cream-card strong { 
+    color: var(--theme-pink); 
+    font-size: 1.2rem; 
+}
+
+.tag { 
+    background: #fce8ef; 
+    color: var(--theme-pink); 
+    padding: 4px 10px; 
+    border-radius: 12px; 
+    font-size: 0.65rem; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+}
+
+/* --- MODALS --- */
+.modal { 
+    display: none;
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.4); 
+    z-index: 2000; 
+    justify-content: center; 
+    align-items: center; 
+    backdrop-filter: blur(3px); 
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content { 
+    width: 90%; 
+    max-width: 500px; 
+    padding: 40px; 
+    position: relative; 
+    animation: fadeIn 0.4s ease-out; 
+    background: white; 
+    border-radius: 20px; 
+    text-align: left; 
+}
+
+.close-modal { 
+    position: absolute; 
+    top: 15px; 
+    right: 20px; 
+    cursor: pointer; 
+    font-size: 1.5rem; 
+    color: #888;
+}
+
+.cart-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 10px; 
+    border-bottom: 1px solid rgba(0,0,0,0.05); 
+    padding-bottom: 10px; 
+}
+
+/* --- FORMS --- */
+input, textarea, select { 
+    width: 100%; 
+    padding: 12px 20px; 
+    margin: 10px 0; 
+    border-radius: 30px; 
+    background: #f9f9f9; 
+    outline: none; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 0.9rem; 
+    border: 1px solid #eee;
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(-20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.fade-in { animation: fadeIn 1s ease-in-out; }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    h1, h2 { font-size: 2.5rem; }
+    .glass-nav { padding: 12px 20px; }
+    .nav-links { display: none;  }
+}
